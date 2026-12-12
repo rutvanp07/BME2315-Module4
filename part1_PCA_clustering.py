@@ -65,13 +65,13 @@ plt.title("PCA of Tissue Invasion and Metastasis Genes")
 plt.tight_layout()
 plt.show()
 
-#%% 6. Plot the top 5 positive and top 5 negative PC1 loadings
-loadings = pd.Series(pca.components_[0], index=X.columns).sort_values()
+#%% 6. Plot the top 5 positive and top 5 negative PC2 loadings because the results of the scatterplot showed seperation of cancer types along PC2
+loadings = pd.Series(pca.components_[1], index=X.columns).sort_values()
 top_loadings = pd.concat([loadings.head(5), loadings.tail(5)]) # top 5 negative and top 5 positive loadings
 top_loadings.plot.barh(figsize=(8,5))
-plt.xlabel("PC1 loading")
+plt.xlabel("PC2 loading")
 plt.ylabel("Gene")
-plt.title("Genes contributing most to PC1")
+plt.title("Genes contributing most to PC2")
 plt.tight_layout()
 plt.show()
 
